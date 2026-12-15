@@ -204,8 +204,8 @@ function pmpro_local_get_local_cost_text( $level_id, $discount_code = false ) {
 
 	$exchange_rate = pmpro_local_exchange_rate( get_option( 'pmpro_currency' ), $currency );
 
-	// There shouldn't be any currency where the exchange rate is < .1.
-	if ( $exchange_rate < 0.1 ) {
+	// Bail if we couldn't get an exchange rate.
+	if ( ! is_numeric( $exchange_rate ) || $exchange_rate <= 0 ) {
 		return;
 	}
 
@@ -315,7 +315,7 @@ function pmpro_local_check_discount_code( $okay, $dbcode, $level_id, $discount_c
 		return $okay;
 	}
 
-	$country_discount = pmpro_local_pricing_discounted_countries();
+	$country_discount = array_map( 'strtoupper', pmpro_local_pricing_discounted_countries() ); // Codes are not case-sensitive.
 	$country          = pmpro_local_get_local_country();
 
 	// Discount code entered is part of the discounted countries.
@@ -382,8 +382,8 @@ function pmpro_local_registration_checks( $okay ) {
 	}
 
 	// Check discount code against the list of allowed codes.
-	$discount_code    = $checkout_level->discount_code;
-	$country_discount = pmpro_local_pricing_discounted_countries();
+	$discount_code    = strtoupper( $checkout_level->discount_code );
+	$country_discount = array_map( 'strtoupper', pmpro_local_pricing_discounted_countries() ); // Codes are not case-sensitive.
 	$country          = pmpro_local_get_local_country();
 
 	// Discount code entered is part of the discounted countries.
