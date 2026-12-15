@@ -205,7 +205,7 @@ function pmpro_local_get_local_cost_text( $level_id, $discount_code = false ) {
 	$exchange_rate = pmpro_local_exchange_rate( get_option( 'pmpro_currency' ), $currency );
 
 	// Bail if we couldn't get an exchange rate.
-	if ( empty( $exchange_rate ) || $exchange_rate < 0 ) {
+	if ( ! is_numeric( $exchange_rate ) || $exchange_rate <= 0 ) {
 		return;
 	}
 
